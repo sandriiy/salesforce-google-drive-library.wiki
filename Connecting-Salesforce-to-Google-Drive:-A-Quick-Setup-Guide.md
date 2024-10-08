@@ -25,21 +25,20 @@ The choice of key depends on your integration needs, whether you need additional
 
 ### Salesforce Settings
 
-Once you have the key, whether it's in .JSON or .P12 format, you'll need to use it to obtain an access token. This is because the key is merely an authorization method and does not, on its own, grant access to Google Drive. You can use whichever approach works best for you and skip this section entirely. However, we provide recommended (and not really) approaches for doing this.
+Once you have the key, whether it's in .JSON or .P12 format, you'll need to use it to obtain an access token. This is because the key is merely an authorization method and does not, on its own, grant access to Google Drive. You can use whichever approach works best for you and skip this section entirely. However, I'll provide a guide on the most common and recommended approach for obtaining an access token.
 
-**Named Credentials & External Credentials**
+**Salesforce Certificate and JWT Class**
 
-The recommended approach for this type of task is to use Named Credentials and External Credentials, along with a generated Certificate. This method is more secure for your key and allows for better code structure since you don't have to manage it manually in Apex. The sequence of actions for this approach includes:
+The recommended approach for this type of task is to use the Salesforce Certificate along with the JWT Class. This method is more secure and allows for better code structure since you don't have to manage it manually in Apex. The sequence of actions for this approach includes:
 
 1. Creating the JKS certificate from the received key.
 2. Upload the certificate to Salesforce.
-3. Creating External Credentials from a certificate.
-4. Creating Named Credentials from External Credentials.
-5. Use Named Credentials in Apex to obtain an access token.
+3. Using the JWT Class in Apex and Certificate - create a JWT token.
+4. Exchange the JWT token for an Access Token.
 
 **Manually with Apex**
 
-On the other hand, if using out-of-the-box tools is not suitable for you for any reason, you can generate an access token using only Apex. To do this, you need to store the JSON key in a way that allows you to access all its data in Apex. For the sake of demonstration, this data will be represented as hard-coded variables (please don't do that).
+On the other hand, if using out-of-the-box tools is not for you for whatever reason, you can just use Apex. This approach **is not** recommended, but it is provided here for general awareness. Please use it (or, better yet, avoid using it) with caution.
 
     private String PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\nMIIAvCIBA...'; 
     private String SERVICE_ACCOUNT_EMAIL = 'test-110@vital-lyceum-416627-h9....';
@@ -90,8 +89,6 @@ On the other hand, if using out-of-the-box tools is not suitable for you for any
         privateKey = privateKey.replace('\n', '').replace('\r', '');
         return privateKey;
     }
-
-In the example provided above, test credentials from the Service Account are used (you will have your own credentials). Pay special attention to the `cleanPrivateKey` method, which removes unnecessary symbols and markings from the private key you received. This step is crucial, as failing to do so may result in an authorization error from the Google Drive API.
 
 ## What Does the Library Do?
 
