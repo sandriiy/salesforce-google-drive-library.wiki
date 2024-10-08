@@ -18,21 +18,28 @@ First, sign in with your personal (or business) account and go to the [Google Cl
 
 - The first step is to create a project. You can follow the detailed instructions on this documentation page - [[link]](https://developers.google.com/workspace/guides/create-project)
 - The second step is to activate the Google Drive API, as no services are enabled by default for a newly created project. Use this documentation page to activate the Google Drive API for your project - [[link]](https://support.google.com/googleapi/answer/6158841?hl=en)
-- The final step is to create a Service Account and obtain a JSON key. Refer to this documentation - [[link]](https://support.google.com/a/answer/7378726?hl=en). Please note that some steps may overlap with what you’ve already completed and can be skipped accordingly.
+- The last step is to create a Service Account and receive a key. You can retrieve a key in either .JSON or .P12 format. See below to determine what type of key you need. Refer to this documentation - [[link]](https://support.google.com/a/answer/7378726?hl=en). Please note that some steps may overlap with what you’ve already completed and can be skipped accordingly.
 
-As a result of these actions, the final step is obtaining a JSON file containing the key for the Service Account. While the Service Account has many more advanced capabilities and settings, for now, we have everything needed to begin configuring the integration from our Salesforce environment.
+The choice of key depends on your integration needs, whether you need additional information, whether you want to use Google Drive for other applications, etc. Use the block diagram below to select the type of key that is right for you. Once you've figured that out, the next steps involve only the Salesforce setup.
+<p align="center"><img src="https://github.com/user-attachments/assets/523febf9-500e-4835-ae86-d5ab7cde3cb0"/></p>
 
 ### Salesforce Settings
 
-Despite the initial impression that you already have the credentials to access Google Drive, this is not the case. We only have the Service Account JSON Key, which we can use to generate an access token. **The access token is our ultimate goal**.
+Once you have the key, whether it's in .JSON or .P12 format, you'll need to use it to obtain an access token. This is because the key is merely an authorization method and does not, on its own, grant access to Google Drive. You can use whichever approach works best for you and skip this section entirely. However, we provide recommended (and not really) approaches for doing this.
 
 **Named Credentials & External Credentials**
 
-The main goal is to choose the right method for storing the credentials we received for the Service Account. The most secure and best practice would be to use Named Credentials (with External Credentials). Although Named Credentials are often used for user-based flows, they can also handle non-user flows, especially when using a JWT Bearer token, which is ideal for our case. You can refer to [this documentation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_callouts_named_credentials.htm) for comprehensive information on using Named Credentials.
+The recommended approach for this type of task is to use Named Credentials and External Credentials, along with a generated Certificate. This method is more secure for your key and allows for better code structure since you don't have to manage it manually in Apex. The sequence of actions for this approach includes:
+
+1. Creating the JKS certificate from the received key.
+2. Upload the certificate to Salesforce.
+3. Creating External Credentials from a certificate.
+4. Creating Named Credentials from External Credentials.
+5. Use Named Credentials in Apex to obtain an access token.
 
 **Manually with Apex**
 
-On the other hand, if using out-of-the-box tools is not suitable for you for any reason, you can generate an access token using only Apex. To do this, you need to store the JSON key in a way that allows you to access all its data in Apex. For the sake of demonstration, this data will be represented as hard-coded variables.
+On the other hand, if using out-of-the-box tools is not suitable for you for any reason, you can generate an access token using only Apex. To do this, you need to store the JSON key in a way that allows you to access all its data in Apex. For the sake of demonstration, this data will be represented as hard-coded variables (please don't do that).
 
     private String PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\nMIIAvCIBA...'; 
     private String SERVICE_ACCOUNT_EMAIL = 'test-110@vital-lyceum-416627-h9....';
@@ -84,7 +91,7 @@ On the other hand, if using out-of-the-box tools is not suitable for you for any
         return privateKey;
     }
 
-In the example provided above, test credentials from the Service Account are used (you will have your own credentials). Pay special attention to the cleanPrivateKey method, which removes unnecessary symbols and markings from the private key you received. This step is crucial, as failing to do so may result in an authorization error from the Google Drive API.
+In the example provided above, test credentials from the Service Account are used (you will have your own credentials). Pay special attention to the `cleanPrivateKey` method, which removes unnecessary symbols and markings from the private key you received. This step is crucial, as failing to do so may result in an authorization error from the Google Drive API.
 
 ## What Does the Library Do?
 
@@ -117,7 +124,7 @@ Assuming you have already generated an access token, creating all the necessary 
     
 Once you’ve set up the integration, created an access token, and instantiated the `GoogleDrive` class — your gateway to using the Salesforce Google Drive Library, nothing else stands in your way. From this point on, you have full access to the capabilities for working with files in Google Drive.
 
-### Can the Library Assist with Integration?
+### <span id="library-assist">Can the Library Assist with Integration?</span>
 
 Yes, it can. Despite the above-mentioned point that the library does not interfere with the integration process, there is one procedure in which it can be useful: the organization of your code.
 
