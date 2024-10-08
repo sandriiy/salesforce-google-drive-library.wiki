@@ -102,11 +102,7 @@ All elements of the integration are configured, and we are already generating an
 The starting point of the library is the `GoogleDrive` class, which encapsulates all actions related to Google Drive. Creating an instance of this class is the primary task. Its constructor is defined as follows:
 
      public GoogleDrive(GoogleCredential credentials, String applicationName) {
-        this.credentials = credentials;
-        this.userAgentName = applicationName;
-
-        this.driveStream = new DriveList(this);
-        this.fileStream = new FileList(this);
+        ...
     }
 
 As you can see, it requires an instance of the `GoogleCredential` class and a `String` value. The `GoogleCredential` class contains only your access token and its type — no other data. The `applicationName` parameter is used solely to identify the entity performing specific operations with the Google Drive API. While it can be useful for logging and diagnostics, it does not impose any mandatory requirements.
