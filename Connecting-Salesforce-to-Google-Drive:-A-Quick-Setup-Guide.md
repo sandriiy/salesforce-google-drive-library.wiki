@@ -36,6 +36,34 @@ The recommended approach for this type of task is to use the Salesforce Certific
 3. Using the JWT Class in Apex and Certificate - create a JWT token.
 4. Exchange the JWT token for an Access Token.
 
+Let’s take a closer look at each of these steps in detail:
+
+1. Creating the JKS certificate from the received key.
+
+Depending on the type of key you received (JSON or P12), you'll need to run a specific set of commands using [OpenSSL](https://slproweb.com/products/Win32OpenSSL.html) and the [Java Development Kit (JDK)](https://www.oracle.com/ca-en/java/technologies/downloads/). If you don’t have these tools installed, please install them first. Below is the sequence of steps required to create a JKS certificate, which will later be uploaded to Salesforce. If you received a .JSON key, follow all the commands from the beginning. If you received a .P12 key, you only need to execute the command in step 5.
+
+Step 1. Extract the private key from the 'private_key' field in your JSON file and save it as a separate file with a .PEM extension. After that, replace all the '\n' characters with actual line breaks so that your file matches the format shown in the screenshot below.
+
+Step 2. Certificate Signing Request (CSR). This step is required to generate a public certificate later. Open your OpenSSL Command Prompt and navigate to the folder containing the private key with the .PEM extension that you created in the previous step. Then, run the following command:
+
+`openssl req -new -key service_account_key.pem -out service_account.csr`
+
+- `service_account_key.pem` is the name of your private key file, and `service_account.csr` is the name of the file you are generating.
+
+During the process, OpenSSL will ask you to enter details such as:
+
+- Country Name (2-letter code): e.g., US
+- State or Province Name: e.g., California
+- Locality Name (City): e.g., San Francisco
+- Organization Name: e.g., Your Company
+- Common Name: This is typically your Google service account’s email, like test-110@vital-lyceum-426217-h7.iam.gserviceaccount.com
+- Email: This is typically your Google service account’s email, like test-110@vital-lyceum-426217-h7.iam.gserviceaccount.com
+- A challenge password: Create a password that is at least 6 characters long
+
+All other fields are optional, and you can skip them by simply pressing Enter.
+
+Step 3.
+
 **Manually with Apex**
 
 On the other hand, if using out-of-the-box tools is not for you for whatever reason, you can just use Apex. This approach **is not** recommended, but it is provided here for general awareness. Please use it (or, better yet, avoid using it) with caution.
