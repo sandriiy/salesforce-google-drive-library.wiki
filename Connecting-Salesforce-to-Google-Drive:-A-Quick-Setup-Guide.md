@@ -42,7 +42,7 @@ Let’s take a closer look at each of these steps in detail:
 
 Depending on the type of key you received (JSON or P12), you'll need to run a specific set of commands using [OpenSSL](https://slproweb.com/products/Win32OpenSSL.html) and the [Java Development Kit (JDK)](https://www.oracle.com/ca-en/java/technologies/downloads/). If you don’t have these tools installed, please install them first. Below is the sequence of steps required to create a JKS certificate, which will later be uploaded to Salesforce. If you received a .JSON key, follow all the commands from the beginning. If you received a .P12 key, you only need to execute the command in step 5.
 
-**Step 1**. Extract the private key from the 'private_key' field in your JSON file and save it as a separate file with a .PEM extension. After that, replace all the '\n' characters with actual line breaks so that your file matches the format shown in the screenshot below.
+**Step 1**. Extract the private key from the 'private_key' field in the JSON file and save it as a separate file with a .PEM extension. Then, replace all '\n' characters with actual line breaks to ensure the file is in the correct format. This step is crucial, as an incorrectly formatted key can block further progress, so double-check that it looks right.
 
 **Step 2**. Certificate Signing Request (CSR). This step is required to generate a public certificate later. Open your OpenSSL Command Prompt and navigate to the folder containing the private key with the .PEM extension that you created in the previous step. Then, run the following command:
 
