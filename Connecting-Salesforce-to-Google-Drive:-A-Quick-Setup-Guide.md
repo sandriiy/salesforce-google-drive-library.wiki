@@ -42,7 +42,13 @@ Let’s take a closer look at each of these steps in detail:
 
 Depending on the type of key you received (JSON or P12), you'll need to run a specific set of commands using [OpenSSL](https://slproweb.com/products/Win32OpenSSL.html) and the [Java Development Kit (JDK)](https://www.oracle.com/ca-en/java/technologies/downloads/). If you don’t have these tools installed, please install them first. Below is the sequence of steps required to create a JKS certificate, which will later be uploaded to Salesforce. If you received a .JSON key, follow all the commands from the beginning. If you received a .P12 key, you only need to execute the command in step 5.
 
-**Step 1**. Extract the private key from the 'private_key' field in the JSON file and save it as a separate file with a .PEM extension. Then, replace all '\n' characters with actual line breaks to ensure the file is in the correct format. This step is crucial, as an incorrectly formatted key can block further progress, so double-check that it looks right.
+**Step 1**. Extract the private key from the `private_key` value in the JSON file and save it as a separate file with a .PEM extension. Then, format your key correctly by ensuring it has base64 encoding, a header, a footer, and lines split by 64 characters each. This step is crucial because an incorrectly formatted key can block further steps, so double-check that it is correct.
+
+    -----BEGIN PRIVATE KEY-----
+    MIIBVwIBADANBgkqhkiG9w0BAQEFAASCATwwggE4AgEAAkE...
+    ...base64-encoded content...
+    ...more base64-encoded content...
+    -----END PRIVATE KEY-----
 
 **Step 2**. Certificate Signing Request (CSR). This step is required to generate a public certificate later. Open your OpenSSL Command Prompt and navigate to the folder containing the private key with the .PEM extension that you created in the previous step. Then, run the following command:
 
@@ -76,11 +82,21 @@ All other fields are optional, and you can skip them by simply pressing Enter.
 
 You will be prompted to create an export password, which will be necessary when uploading the certificate. It is recommended to use the same password you set earlier.
 
-**Step 5**. Once you have the .P12 file, you need to convert it to a .JKS file for uploading to Salesforce. For this conversion, you won't use OpenSSL; instead, open your Terminal (PowerShell), navigate to the folder where all the files were created/converted, and execute the following command:
+**Step 5**. Once you have the .P12 file, you need to convert it to a .JKS file for uploading to Salesforce. For this conversion, we will not use the OpenSSL, but instead will use [JDK](https://www.oracle.com/cis/java/technologies/downloads/) with the following command in the terminal (you can continue using the OpenSSL Command Prompt):
 
 `keytool -importkeystore -srckeystore service_account.p12 -srcstoretype PKCS12 -destkeystore service_account2.jks -deststoretype JKS`
 
+- `service_account.p12` is the name of your .P12 file and `service_account2.jks` is the name of the file you are creating.
+
+As part of the conversion process, you will need to set and specify a password, which will be needed not only here, but also when uploading this certificate to Salesforce.
+
 2. Upload the certificate to Salesforce.
+
+Log into your Salesforce environment and navigate to Setup. Use the search bar on the left to find "Certificate and Key Management", then open it. In the displayed window, click the "Import from a Keystore" button, and in the next window, upload the JKS Certificate you created in the previous step and provide its password.
+
+This adds the certificate to Salesforce so it can be used for signing the JWT Token. What is signing, you ask? Stay tuned, let’s move forward.
+
+3. Using the JWT Class in Apex and Certificate - create a JWT token.
 
 **Manually with Apex**
 
