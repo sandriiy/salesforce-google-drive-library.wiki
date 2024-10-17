@@ -122,7 +122,7 @@ As soon as you have created and signed a JWT Token, you need to exchange it for 
 
 VICTORY! You have successfully configured the entire path of integration with Google Drive — congratulations! If you were reading this as an article on LinkedIn, I would have already thanked you for reading and wrapped it up. However, since you're reading this under the Apex Google Drive library documentation, the most amazing results are yet to come. 
 
-Although the integration involved many steps, it did not take us much time, but the development of the structure would have taken that much time if it weren't for this library. So, grab your Access Token and proceed to the section below titled [How Do You Begin Using This Library?](#library-begin) which explains how to initialize the library. Also, be sure to read this to the end, as it contains useful information about organizing your code using Apex Google Drive Library interface.
+Although the integration involved many steps, it did not take us much time, but the development of the structure would have taken that much time if it weren't for this library. So, grab your Access Token and proceed to the section below titled [How Do You Begin Using This Library?](#how-do-you-begin-using-this-library) which explains how to initialize the library. Also, be sure to read this to the end, as it contains useful information about organizing your code using Apex Google Drive Library interface.
 
 ## What Does the Library Do?
 
