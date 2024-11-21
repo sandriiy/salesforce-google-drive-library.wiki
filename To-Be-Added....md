@@ -7,7 +7,7 @@ Testing Scenarios:
 4. Clone Google Drive file - PASS
 5. File upload using Simple Upload - PASS
 6. Google Drive Files Search - PASS
-7. Google Drive Download File (Google Workspace & Not)
+7. Google Drive Download File (Google Workspace & Not) - PASS
 
 To Be Completed:
 1. GoogleDriveTest, increase coverage back to ~85%
