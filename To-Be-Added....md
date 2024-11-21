@@ -6,7 +6,7 @@ Testing Scenarios:
 3. Delete Google Drive file - PASS
 4. Clone Google Drive file - PASS
 5. File upload using Simple Upload - PASS
-6. Google Drive Files Search - 
+6. Google Drive Files Search - PASS
 7. Google Drive Download File (Google Workspace & Not)
 
 To Be Completed:
