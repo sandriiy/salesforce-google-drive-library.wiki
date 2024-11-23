@@ -1,8 +1,8 @@
 # Getting Started
 
-The Google Drive API supports file uploads through three approaches, chosen based on factors such as file size, content type, and the presence of metadata.
+The Google Drive API supports file uploads [through three approaches](https://developers.google.com/drive/api/guides/manage-uploads), chosen based on factors such as file size, content type, and the presence of metadata.
 
-The Salesforce Apex Google Drive library supports all upload methods and offers a comprehensive set of tools and builders for seamless file uploads of varying sizes. For instance, below is an example of the Simple [LINK HERE] method, designed for uploading media files without specifying metadata:
+The Salesforce Apex Google Drive library supports all upload methods and offers a comprehensive set of tools and builders for seamless file uploads of varying sizes. For instance, below is an example of the [Simple Method](#simple-upload), designed for uploading media files without specifying metadata:
 
 ```
 GoogleDrive testGoogleDrive = new GoogleDrive(testCredentials, userAgentName);
@@ -11,12 +11,12 @@ GoogleFileEntity result = testGoogleDrive.files().simpleCreate()
     .execute();
 ```
 
-In the above upload scenario, the result of the execution is an instance of the `GoogleFileEntity` class, which contains the metadata of the file uploaded to Google Drive. For both Simple and Multipart Uploads, the result is an instance of this class. However, for Resumable Uploads, the result is an instance of the `GoogleBigFileEntity` class, which includes additional attributes for continuing the file upload in parts.
+In the above upload scenario, the result of the execution is an instance of the `GoogleFileEntity` class, which contains the metadata of the file uploaded to Google Drive. For both [Simple](#simple-upload) and [Multipart](#multipart-upload) Uploads, the result is an instance of this class. However, for [Resumable](#resume-upload) Upload, the result is an instance of the `GoogleBigFileEntity` class, which includes additional attributes for continuing the file upload in parts.
 
 > [!NOTE]  
 > The Google Drive API treats folders and files as the same instance, differing only by [MIME type](https://developers.google.com/drive/api/guides/mime-types). Consequently, the library does not separate functionality for working with files and folders but instead treats them as a single unified group. To create folders, use Multipart Upload, specifying all metadata and leaving the document body blank.
 
-## Simple Upload
+## <span id="simple-upload">Simple Upload</span>
 Use this upload type to transfer a small media file (5 MB or less) without supplying metadata. Click [here](https://developers.google.com/drive/api/guides/manage-uploads#simple) for the reference documentation.
 ```
 GoogleDrive testGoogleDrive = new GoogleDrive(testCredentials, userAgentName);
@@ -36,7 +36,7 @@ GoogleFileEntity result = testGoogleDrive.files().simpleCreate()
 ```
 Additionally, special attention should be given to the `setFields` method, which is available for all three upload methods. It allows you to specify which file fields should be returned upon successful upload. By default, Google Drive returns only four fields (id, kind, name, mimeType), so if you need additional information right after the upload, without relying on the search functionality, this method is invaluable.
 
-## Multipart Upload
+## <span id="multipart-upload">Multipart Upload</span>
 
 Use this upload type to transfer a small file (5 MB or less) along with metadata that describes the file, in a single request. Click [here](https://developers.google.com/drive/api/guides/manage-uploads#multipart) for the reference documentation.
 ```
@@ -63,14 +63,11 @@ GoogleFileEntity result = testGoogleDrive.files().multipartCreate()
     .execute();
 ```
 
-## Resumable Upload
+## <span id="resume-upload">Resumable Upload</span>
 Use this upload type for large files (greater than 5 MB) that you can upload in parts. Click [here](https://developers.google.com/drive/api/guides/manage-uploads#resumable) for the reference documentation.
 
 > [!WARNING]  
 > This method sends each individual part of the document as a separate HTTP request, which could lead to exceeding your API limits in case of very large files. Additionally, this method will likely require the use of UI elements + Apex Controller, as the Apex heap size limit prevents you from retrieving a large Blob value and splitting it into pieces for sending.
-
-
-In general, this upload process involves three main parts:
 
 ### Upload Initialization
 You request a Uniform Resource Identifier (URI), valid for one week, which you will use to upload the file in chunks. Initialization also involves specifying metadata, as the chunked upload requires only the document body and byte count.
@@ -85,7 +82,7 @@ GoogleBigFileEntity initResult = testGoogleDrive.files().resumableCreate()
     .initialize();
 ```
 
-Unlike the previous two methods, in this case, the returned class instance is of type `GoogleBigFileEntity`, which contains three variables: `resumableSessionId`, `resumableLatestByte`, and `file`. Upon initialization, you get the `resumableSessionId` for chunked uploads, `resumableLatestByte` is typically set to 0, and `file` does not exist yet, as the upload has not started.
+Unlike the previous two methods, in this case, the returned class instance is of type `GoogleBigFileEntity`, which contains three variables: `resumableSessionId`, `resumableLatestByte`, and `file`. Upon initialization, you get the `resumableSessionId` for chunked uploads, `resumableLatestByte` is typically set to 0, and `file` does not exist yet.
 
 ### Chunk Upload
 You upload the large file in chunks, specifying the starting byte for each chunk and total file bytes. While determining the total bytes is straightforward by simply getting the size of the Blob, the starting byte requires more attention. The library will return the byte from which to start the next chunk after each upload. Note that this step often requires the use of UI elements, as splitting a large Blob in Apex is not possible.
@@ -104,4 +101,19 @@ As shown above, we use the data from the initialized request to set the `setExis
 
 Additionally, keep in mind that even if we specify the chunk size as 0 to 20,000 bytes, it does not guarantee that all bytes will be uploaded. It’s possible that only 15,000 bytes will be successfully uploaded, meaning you may need to build the next chunk starting from the end of the previous one.
 
-3. Final Chunk: Once the last chunk is uploaded, as described in Part 2, Google Drive returns a file instance with the fields you specified during initialization (using the `setFields` method), or with the default fields if no additional fields were specified.
+### Final Chunk
+Once the last chunk is uploaded, as described above, Google Drive returns a file instance with the fields you specified during initialization (using the `setFields` method), or with the default fields if no additional fields were specified.
+
+```
+GoogleBigFileEntity chunksResult = testGoogleDrive.files().resumableCreate()
+    .setExistingSessionUri(initResult.resumableSessionId)
+    .setBody(secondFileChunk)
+    .setStartByte(chunksResult.resumableLatestByte)
+    .setTotalBytes(fullFileBody.size())
+    .execute();
+```
+
+Although the result of the execution is a `GoogleBigFileEntity` again, for the last chunk, its `file` variable is populated with the actual file, which can now be used to retrieve the details of the uploaded file.
+```
+GoogleFileEntity resumableFileUploaded = chunksResult.file;
+```
