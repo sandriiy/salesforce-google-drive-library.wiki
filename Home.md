@@ -1,14 +1,3 @@
-<div>
-  <p align="center">
-    <br />
-    <a href="https://www.youtube.com/@asukhetskyi" target="_blank">View Demo</a>
-    ·
-    <a href="https://github.com/sandriiy/salesforce-google-drive-library/issues/new?labels=bug&template=bug_report.md">Report Bug</a>
-    ·
-    <a href="https://github.com/sandriiy/salesforce-google-drive-library/issues/new?labels=enhancement&template=feature_request.md">Request Feature</a>
-  </p>
-</div>
-
 # About The Library
 
 The Salesforce Apex Google Drive Library offers programmatic access to Google Drive through API methods. This library simplifies coding against these APIs by providing robust methods for creating, cloning, downloading, sharing, and searching files and drives. Its implementation is accompanied by a newer version of the Google Drive API v3. You can read about the benefits <a href="https://developers.google.com/drive/api/guides/v3versusv2">here</a>.
