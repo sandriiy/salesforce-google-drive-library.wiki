@@ -11,7 +11,7 @@ GoogleFileEntity result = testGoogleDrive.files().simpleCreate()
     .execute();
 ```
 
-In the above upload scenario, the result of the execution is an instance of the `GoogleFileEntity` class, which contains the metadata of the file uploaded to Google Drive. For both [Simple](#simple-upload) and [Multipart](#multipart-upload) Uploads, the result is an instance of this class. However, for [Resumable](#resumable-upload) Upload, the result is an instance of the `GoogleBigFileEntity` class, which includes additional attributes for continuing the file upload in parts.
+In the above upload scenario, the result of the execution is an instance of the `GoogleFileEntity` class, which contains the metadata of the file uploaded to Google Drive. For both [Simple](#simple-upload) and [Multipart](#multipart-upload) Uploads, the result is an instance of this class. However, for [Resumable](#resumable-upload) upload, the result is an instance of the `GoogleBigFileEntity` class, which includes additional attributes for continuing the file upload in parts.
 
 > [!NOTE]  
 > The Google Drive API treats folders and files as the same instance, differing only by [MIME type](https://developers.google.com/drive/api/guides/mime-types). Consequently, the library does not separate functionality for working with files and folders but instead treats them as a single unified group. To create folders, use Multipart Upload, specifying all metadata and leaving the document body blank.
