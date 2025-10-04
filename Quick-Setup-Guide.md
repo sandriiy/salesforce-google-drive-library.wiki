@@ -86,11 +86,13 @@ _Step 5._ Once you have the .P12 file, you need to convert it to a .JKS file for
 
 - `service_account.p12` is the name of your .P12 file and `service_account2.jks` is the name of the file you are creating.
 
-As part of the conversion process, you will need to set and specify a password, which will be needed not only here, but also when uploading this certificate to Salesforce.
+As part of the conversion process, you will need to set and specify a password, which will be needed not only here, but also when uploading this certificate to Salesforce. 
 
 **2. Upload the certificate to Salesforce.**
 
 Log into your Salesforce environment and navigate to Setup. Use the search bar on the left to find "Certificate and Key Management", then open it. In the displayed window, click the "Import from a Keystore" button, and in the next window, upload the JKS Certificate you created in the previous step and provide its password.
+
+**During this process**, you might encounter the error: ‘The data you were trying to access could not be found’. This typically occurs due to your environment configuration. Refer to the solution [here](https://lekkimworld.com/2018/07/03/issue-with-importing-keystore-into-salesforce/?utm_source=chatgpt.com).
 
 This adds the certificate to Salesforce so it can be used for signing the JWT Token. What is signing, you ask? Stay tuned, let’s move forward.
 
