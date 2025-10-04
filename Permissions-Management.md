@@ -11,7 +11,7 @@ Creating new access to a file, folder, or drive is implemented using the [permis
 
 ```
 GoogleDrive testGoogleDrive = new GoogleDrive(testCredentials, userAgentName);
-GooglePermissionEntity result = testGoogleDrive.files().permission().create(testFileId)
+GooglePermissionEntity result = testGoogleDrive.permissions().create(testFileId)
     .setSendNotificationEmail(true)
     .setTransferOwnership(false)
     .setPrincipalType('user')
@@ -24,7 +24,7 @@ GooglePermissionEntity result = testGoogleDrive.files().permission().create(test
 Removing access to a file, folder, or drive is implemented using the [permissions.delete](https://developers.google.com/drive/api/reference/rest/v3/permissions/delete) method, which allows you to revoke access for a specific user to a specific file. To do this, you need to specify the file ID and the permission ID, which can be obtained either when creating the permission or by searching for existing permissions.
 ```
 GoogleDrive testGoogleDrive = new GoogleDrive(testCredentials, userAgentName);
-testGoogleDrive.files().permission().remove(testFileId, testPermissionId)
+testGoogleDrive.permissions().remove(testFileId, testPermissionId)
     .setDomainAdminAccess(true)
     .setSupportsAllDrives(false)
     .execute();
@@ -39,8 +39,10 @@ Lists a file's or shared drive's permissions using the [permissions.list](https:
 
 ```
 GoogleDrive testGoogleDrive = new GoogleDrive(testCredentials, userAgentName);
-testGoogleDrive.files().permission().remove(testFileId, testPermissionId)
-    .setDomainAdminAccess(true)
-    .setSupportsAllDrives(false)
+GooglePermissionSearchResult result = testGoogleDrive.permissions().search(testFileId)
+    .setMaxResult(10)
+    .setFields('emailAddress')
+    .setSearchOnAllDrives(true)
+    .setNextPageToken(testPageToken) // Use if the first search returned more results than the maximum
     .execute();
 ```
