@@ -35,5 +35,6 @@ Exports a Google Workspace document to the desired MIME type and returns the exp
   GoogleDrive testGoogleDrive = new GoogleDrive(testCredentials, userAgentName);
   GoogleFileEntity result = testGoogleDrive.files().retrieve().export(testFileId)
     .setMimeType('text/plain')
+    .setFields('name, description')
     .execute();
 ```
