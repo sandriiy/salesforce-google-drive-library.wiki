@@ -43,7 +43,7 @@ Once you've created a custom class that implements the interface, the library pr
     GoogleDrive googleDriveLibrary = new GoogleDrive(googleDriveCredentials, 'Apex/1.0 (Salesforce Library)');
     ...
 
-You can also configure the library to use Platform Cache in your org to temporarily store the access token. This minimizes HTTP requests and improves overall performance.
+You can also configure the library to use the Platform Cache (Org or Session) to store access tokens for reuse across subsequent requests, which can significantly improve performance. However, it requires special care, as the cached token’s scope may not match certain operations and can result in an operation forbidden error.
 
     Cache.OrgPartition orgPartition = Cache.Org.getPartition('local.GoogleCloudClient');
     GoogleCredential googleDriveCredentials = new GoogleAuthorizationCodeFlow.Builder()
