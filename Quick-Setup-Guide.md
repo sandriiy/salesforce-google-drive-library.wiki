@@ -1,5 +1,8 @@
 <h1>Getting Started</h1>
 
+> [!NOTE]  
+> This library provides an SDK that offers a simplified, developer-friendly interface for working with Google Drive. Our team recently released a new project that delivers a full Google Client experience, allowing you to completely replace Salesforce Files. For more details, see here — https://github.com/sandriiy/salesforce-google-client
+
 <p>
   This guide explains how to integrate Salesforce with Google Drive using a Service Account (Google side) and the Apex Google Drive Library (Salesforce side).
 </p>
