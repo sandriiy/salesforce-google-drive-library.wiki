@@ -4,7 +4,7 @@ In Google Drive, folders are represented as **files** with a special MIME type: 
 
 The Salesforce Apex Google Drive library supports multiple upload approaches. One of them, **`multipartCreate()`**, which is being used to create folders.
 
-## <span id="simple-upload">Create Folder</span>
+## <span id="simple-upload">Create a folder in Google Drive</span>
 
 The example below creates a new folder by:
 - setting the MIME type to `application/vnd.google-apps.folder`, and
