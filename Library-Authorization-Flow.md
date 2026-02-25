@@ -26,11 +26,25 @@ That’s it. From here, you can access the full range of library features by inv
 
 The Apex Google Drive Library provides you with the `GoogleAuthorizer` interface, which you can implement in your custom class. This interface requires you to implement the `retrieveAccessToken` method, in which you must include the code to obtain the access token. The specific code is entirely up to you.
 
-    public with sharing class CustomGoogleAuthorizer implements GoogleAuthorizer {
-        // Interface Method
+    public with sharing class CustomGoogleAuthorizer2 implements GoogleAuthorizer {
+        private final String SERVICE_ACCOUNT_EMAIL = 'YOUR_SERVICE_ACC_EMAIL';
+        private final String CERTIFICATE_NAME = 'YOUR_CERTIFICATE_NAME';
+
         public String retrieveAccessToken() {
-            // Your Code...
-            return obtainedAccessToken;
+            Auth.JWT jwt = new Auth.JWT();
+            jwt.setAud('https://oauth2.googleapis.com/token');
+            jwt.setSub(SERVICE_ACCOUNT_EMAIL);
+            jwt.setIss(SERVICE_ACCOUNT_EMAIL);
+            jwt.setAdditionalClaims(new Map<String, Object>{'scope' => 'https://www.googleapis.com/auth/drive'});
+
+            Auth.JWS jws = new Auth.JWS(jwt, CERTIFICATE_NAME);
+
+            Auth.JWTBearerTokenExchange bearer = new Auth.JWTBearerTokenExchange(
+                jwt.getAud(),
+                jws
+            );
+
+            return bearer.getAccessToken();
         }
     }
 
