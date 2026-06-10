@@ -1,5 +1,3 @@
-# Apex Google Drive Library
-
 ## Overview & Setup
 
 - [Home](Home)
