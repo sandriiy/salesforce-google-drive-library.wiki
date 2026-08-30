@@ -57,7 +57,7 @@ Once you've created a custom class that implements the interface, the library pr
     GoogleDrive googleDriveLibrary = new GoogleDrive(googleDriveCredentials, 'Apex/1.0 (Salesforce Library)');
     ...
 
-You can also configure the library to use the Platform Cache (Org or Session) to store access tokens for reuse across subsequent requests, which can significantly improve performance. However, it requires special care, as the cached token’s scope may not match certain operations and can result in an operation forbidden error.
+You can also configure the library to use the Platform Cache (Org or Session) to store access tokens for reuse across subsequent requests, which can significantly improve performance. However, it requires special care, as the cached token’s scope may not match certain operations and can result in an operation forbidden error. Declaring the scopes up front solves this, and is described in [Library Access Scopes](https://github.com/sandriiy/salesforce-google-drive-library/wiki/Library-Access-Scopes).
 
     Cache.OrgPartition orgPartition = Cache.Org.getPartition('local.GoogleCloudClient');
     GoogleCredential googleDriveCredentials = new GoogleAuthorizationCodeFlow.Builder()
@@ -69,3 +69,17 @@ You can also configure the library to use the Platform Cache (Org or Session) to
     ...
 
 This approach achieves the same result as if you were creating it manually. However, the code is presented in a more structured format, allowing for better navigation and management. This method is still the recommended practice.
+
+
+## Declaring what the credential is for
+
+`GoogleAuthorizer` asks your class for a token without telling it what the token is about to be used for, which is why most implementations end up requesting the full `drive` scope for everything. If you would rather issue a narrower token, implement `GoogleScopedAuthorizer` instead and declare the scopes when you build the credential.
+
+    GoogleCredential googleDriveCredentials = new GoogleAuthorizationCodeFlow.Builder()
+        .setLocalGoogleAuthorizer('CustomScopedAuthorizer')
+        .setRequestedScopes(new List<GoogleScope>{ GoogleScope.DRIVE_FILE })
+        .build();
+
+    GoogleDrive googleDriveLibrary = new GoogleDrive(googleDriveCredentials, 'Apex/1.0 (Salesforce Library)');
+
+The library calls whichever interface your class implements, so this changes nothing for an existing `GoogleAuthorizer`. The declared scopes also take part in the Platform Cache key, which removes the mismatch warning mentioned above. See [Library Access Scopes](https://github.com/sandriiy/salesforce-google-drive-library/wiki/Library-Access-Scopes) for the full list of scopes, what each one grants, and what it costs to ship.
